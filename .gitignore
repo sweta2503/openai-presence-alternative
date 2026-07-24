@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+storage/presence.duckdb
+storage/handoff_queue.db
+reports/
+improvements.md
+workspace/
+*.log

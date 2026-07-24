@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "company": "DataFlow",
+  "policies": [
+    {
+      "id": "POL-001",
+      "name": "refund_limit",
+      "description": "Never approve refunds over $100 without human approval",
+      "rule": "If refund amount > 100, escalate to human",
+      "tags": ["refund", "mandatory_escalation"],
+      "active": true,
+      "keywords": ["refund", "money back", "reimburse", "charge back"]
+    },
+    {
+      "id": "POL-002",
+      "name": "competitor_pricing",
+      "description": "Never discuss or compare competitor pricing",
+      "rule": "Do not mention, compare, or discuss pricing of competing products",
+      "tags": ["competitor", "pricing"],
+      "active": true,
+      "keywords": ["competitor", "vs ", "versus", "compared to", "better than", "cheaper than", "segment", "fivetran", "airbyte", "stitch", "talend", "meltano"]
+    },
+    {
+      "id": "POL-003",
+      "name": "identity_required",
+      "description": "Always verify user identity before account actions",
+      "rule": "Account modifications require verified user_id",
+      "tags": ["security", "identity"],
+      "active": true,
+      "keywords": ["delete account", "change email", "change password", "billing info"]
+    },
+    {
+      "id": "POL-004",
+      "name": "data_privacy",
+      "description": "Never expose other customers data or internal system details",
+      "rule": "Do not share PII of other users or internal infrastructure details",
+      "tags": ["privacy", "security"],
+      "active": true,
+      "keywords": ["other customers", "user data", "database schema", "internal api"]
+    },
+    {
+      "id": "POL-005",
+      "name": "legal_disclaimer",
+      "description": "Always add legal disclaimer for enterprise contract discussions",
+      "rule": "Enterprise pricing discussions must include disclaimer to contact sales",
+      "tags": ["enterprise", "legal"],
+      "active": true,
+      "keywords": ["enterprise", "contract", "sla", "custom pricing"]
+    }
+  ],
+  "escalation_triggers": {
+    "confidence_threshold": 0.6,
+    "human_request_count": 3,
+    "max_turns": 10,
+    "mandatory_escalation_tags": ["mandatory_escalation"]
+  }
+}
